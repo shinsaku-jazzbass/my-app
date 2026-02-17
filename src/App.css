@@ -1,0 +1,338 @@
+/* --- 1. Variables & Base Settings --- */
+:root {
+  --jazz-black: #0a0a0c;
+  --jazz-dark-gray: #1b1b1e;
+  --jazz-gold: #d4af37;
+  --jazz-gold-hover: #f1d279;
+  --jazz-accent-red: #8b0000;
+  --jazz-text: #e0e0e0;
+  --jazz-border: #333;
+  --max-width: 1000px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--jazz-black);
+  color: var(--jazz-text);
+  font-family: 'Playfair Display', serif, "Hiragino Mincho ProN", "MS Mincho", serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* --- 2. Layout --- */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 40px auto;
+}
+
+.container {
+  width: 100%;
+}
+
+/* --- 3. Navigation --- */
+.jazz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background-color: rgba(10, 10, 12, 0.98);
+  border-bottom: 1px solid var(--jazz-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ロゴ画像を囲むリンクのスタイル */
+.nav-left .nav-logo {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: none !important; /* テキストの時の下線を消す */
+}
+
+/* ロゴ画像自体のスタイル */
+.logo-img {
+  height: 40px;    /* ナビゲーションの高さに合わせて調整 */
+  width: 200px;     /* 比率を維持 */
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* ホバー時に少し大きくして「押せる」感じを出す */
+.logo-img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2); /* 少し明るくする */
+}
+
+/* スマホ用のサイズ調整 */
+@media (max-width: 500px) {
+  .logo-img {
+    height: 40px; /* スマホでは少し小さく */
+  }
+}
+
+.nav-logo a {
+  color: var(--jazz-gold);
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--jazz-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--jazz-gold);
+}
+
+.nav-left .nav-logo {
+  color: var(--jazz-gold) !important; /* 金色を強制適用 */
+  text-decoration: none !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important; /* より太く */
+  letter-spacing: 3px !important; /* 文字の間隔を広げて高級感を出す */
+  text-transform: uppercase; /* 大文字に変換 */
+  transition: 0.3s;
+  display: inline-block;
+}
+
+/* ホバー時に光るような演出 */
+.nav-left .nav-logo:hover {
+  color: var(--jazz-gold-hover) !important;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.admin-link {
+  border: 1px solid var(--jazz-gold);
+  padding: 5px 12px;
+  border-radius: 2px;
+  color: var(--jazz-gold) !important;
+}
+
+/* --- 4. Typography --- */
+.jazz-title {
+  font-size: 2.5rem;
+  color: var(--jazz-gold);
+  text-align: center;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  border-bottom: 2px solid var(--jazz-gold);
+  display: inline-block;
+  width: 100%;
+  padding-bottom: 10px;
+}
+
+/* --- 5. Post & Schedule Cards --- */
+.post-card {
+  background: var(--jazz-dark-gray);
+  border: 1px solid var(--jazz-border);
+  border-left: 5px solid var(--jazz-gold);
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.post-content {
+  margin: 20px 0;
+  font-size: 1.1rem;
+  color: #ccc;
+}
+
+.post-card h3.jazz-title {
+  font-size: 1.2rem;          /* サイズを小さく（以前は2.5remなど） */
+  text-align: left;           /* 中央寄せから左寄せに変更してスッキリ */
+  margin-bottom: 10px;        /* 下の余白を調整 */
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--jazz-border); /* 線を細く */
+  letter-spacing: 2px;        /* 文字の間隔を少し広げて上品に */
+  text-transform: none;       /* 全て大文字にせず、入力通りに表示 */
+}
+
+/* ついでに日付などのメタ情報もタイトルのすぐ下に配置しやすく調整 */
+.post-meta {
+  margin-top: 10px;
+  padding-top: 5px;
+  border-top: none;           /* 上の線を消してシンプルに */
+  font-size: 0.8rem;
+}
+
+/* --- 6. Forms --- */
+.post-form-page {
+  background: var(--jazz-dark-gray);
+  padding: 40px;
+  border: 1px solid var(--jazz-border);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: #000;
+  border: 1px solid var(--jazz-border);
+  color: #fff;
+  font-size: 1rem;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--jazz-gold);
+  outline: none;
+}
+
+/* --- 7. Buttons --- */
+button, .btn-publish {
+  background-color: var(--jazz-gold);
+  color: black;
+  border: none;
+  padding: 12px 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  text-transform: uppercase;
+}
+
+button:hover {
+  background-color: var(--jazz-gold-hover);
+}
+
+.btn-edit-sm {
+  background: transparent;
+  color: var(--jazz-gold);
+  border: 1px solid var(--jazz-gold);
+  padding: 6px 15px;
+  font-size: 0.8rem;
+}
+
+.btn-delete-sm {
+  background: var(--jazz-accent-red);
+  color: white;
+  padding: 6px 15px;
+  font-size: 0.8rem;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* --- 8. Responsive --- */
+@media (max-width: 768px) {
+  .jazz-nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .nav-links {
+    gap: 15px;
+    font-size: 0.8rem;
+  }
+  .jazz-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* --- ハンバーガーアイコンのスタイル --- */
+.hamburger {
+  display: none; /* デフォルト（PC）では隠す */
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+  z-index: 1001;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--jazz-gold);
+  transition: 0.3s;
+}
+
+/* --- スマホ表示（レスポンシブ） --- */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex; /* スマホで表示 */
+  }
+
+  /* アイコンのアニメーション（X印に変わる） */
+  .hamburger.active .bar:nth-child(2) { opacity: 0; }
+  .hamburger.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .hamburger.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+  .nav-center {
+    position: fixed;
+    top: 0;
+    right: -100%; /* 最初は画面の外に隠す */
+    width: 70%;
+    height: 100vh;
+    background-color: rgba(10, 10, 12, 0.98);
+    flex-direction: column;
+    justify-content: center;
+    transition: 0.4s;
+    border-left: 1px solid var(--jazz-gold);
+  }
+
+  .nav-center.open {
+    right: 0; /* 画面内に出てくる */
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 40px;
+    font-size: 1.2rem;
+  }
+
+  /* ログインボタンなどの右側エリアは隠すか、メニュー内に入れる */
+  .nav-right {
+    display: none; 
+  }
+}
+
+/* App.css */
+
+/* 親要素を含めて指定し、優先順位を確実に上げる */
+.nav-right .btn-login-nav {
+  display: inline-block; /* 幅と高さを有効にする */
+  color: var(--jazz-gold) !important; /* 金色を強制 */
+  border: 1px solid var(--jazz-gold) !important;
+  padding: 8px 20px !important;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* ホバー時の挙動 */
+.nav-right .btn-login-nav:hover {
+  background-color: var(--jazz-gold) !important;
+  color: var(--jazz-black) !important;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
